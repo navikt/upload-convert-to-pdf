@@ -29,7 +29,7 @@ spec:
     failureThreshold: 10
   prometheus:
     enabled: true
-    path: /prometheus/metrics
+    path: /metrics
 
   ingresses:
   {{#each ingresses}}
