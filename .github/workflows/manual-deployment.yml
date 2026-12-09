@@ -19,6 +19,7 @@ on:
           - preprod
           - prod
           - v9-dev
+          - v9-prod
 
 
 jobs:
@@ -85,3 +86,15 @@ jobs:
           CLUSTER: dev-gcp
           RESOURCE: .nais/nais-gcp-v9.yml
           VARS: .nais/preprod-v9-config.json
+  
+  deploy-v9-prod:
+    if: github.event.inputs.environment == 'v9-prod'
+    name: "Deploy v9 to prod"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: nais/deploy/actions/deploy@v2
+        env:
+          CLUSTER: prod-gcp
+          RESOURCE: .nais/nais-gcp-v9.yml
+          VARS: .nais/prod-v9-config.json
