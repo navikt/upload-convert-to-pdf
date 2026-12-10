@@ -27,6 +27,9 @@ spec:
     initialDelay: 60
     timeout: 5
     failureThreshold: 10
+  prometheus:
+    enabled: true
+    path: /metrics
 
   ingresses:
   {{#each ingresses}}
