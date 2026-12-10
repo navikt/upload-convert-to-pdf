@@ -30,6 +30,7 @@ spec:
   prometheus:
     enabled: true
     path: /metrics
+    port: "9464"
 
   ingresses:
   {{#each ingresses}}
