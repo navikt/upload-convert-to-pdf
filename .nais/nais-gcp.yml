@@ -12,7 +12,7 @@ spec:
 
   command:
     - "gotenberg"
-    - "--api-disable-health-check-logging"
+    - "--api-disable-health-check-route-telemetry"
     - "--libreoffice-auto-start"
     - "--webhook-disable"
   port: 3000
@@ -29,7 +29,8 @@ spec:
     failureThreshold: 10
   prometheus:
     enabled: true
-    path: /prometheus/metrics
+    path: /metrics
+    port: "9464"
 
   ingresses:
   {{#each ingresses}}
