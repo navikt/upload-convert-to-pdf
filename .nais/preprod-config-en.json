@@ -9,22 +9,6 @@
       {
         "application": "innsending-api-loadtests",
         "namespace": "team-soknad"
-      },
-      {
-        "application": "skjemautfylling-preprod",
-        "namespace": "skjemadigitalisering"
-      },
-      {
-        "application": "skjemautfylling-preprod-alt",
-        "namespace": "skjemadigitalisering"
-      },
-      {
-        "application": "skjemautfylling-delingslenke",
-        "namespace": "skjemadigitalisering"
-      },
-      {
-        "application": "skjemautfylling",
-        "namespace": "skjemadigitalisering"
       }
     ]
   },
