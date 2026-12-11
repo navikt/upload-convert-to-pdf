@@ -19,7 +19,6 @@ on:
           - preprod
           - prod
 
-
 jobs:
 
   deploy-prod:

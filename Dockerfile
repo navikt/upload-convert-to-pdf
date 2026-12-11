@@ -17,4 +17,7 @@ ENV LC_ALL=nb_NO.UTF-8
 
 COPY /fonts/* /usr/local/share/fonts/
 
+ENV OTEL_METRICS_EXPORTER=prometheus
+ENV OTEL_EXPORTER_PROMETHEUS_HOST=0.0.0.0
+
 USER gotenberg
