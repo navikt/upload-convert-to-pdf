@@ -1,0 +1,46 @@
+name: Manually triggered deployment
+
+run-name: Manual ${{ github.event.inputs.environment }} deploy of branch ${{ github.head_ref || github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - prod
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+      id-token: write
+    secrets:
+      NAIS_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
+  
+  deploy-dev:
+    if: github.event.inputs.environment == 'dev'
+    needs: build
+    uses: ./.github/workflows/deploy-dev.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      image: ${{ needs.build.outputs.image }}
+      image-en: ${{ needs.build.outputs.image-en }}
+  
+  deploy-prod:
+    if: github.event.inputs.environment == 'prod'
+    needs: build
+    uses: ./.github/workflows/deploy-prod.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      image: ${{ needs.build.outputs.image }}
+      image-en: ${{ needs.build.outputs.image-en }}

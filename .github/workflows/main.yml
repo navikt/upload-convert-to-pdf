@@ -1,0 +1,38 @@
+name: Build and deploy on main
+
+on: 
+  push:
+    branches:
+      - 'main'
+    paths-ignore:
+      - '**.md'
+      - '**/**.md'
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+      id-token: write
+    secrets:
+      NAIS_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
+  
+  deploy-dev:
+    needs: build
+    uses: ./.github/workflows/deploy-dev.yml
+    permissions:
+      contents: read
+      id-token: write
+    with: 
+      image: ${{ needs.build.outputs.image }}
+      image-en: ${{ needs.build.outputs.image-en }}
+      
+  deploy-prod:
+    needs: [build, deploy-dev]
+    uses: ./.github/workflows/deploy-prod.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      image: ${{ needs.build.outputs.image }}
+      image-en: ${{ needs.build.outputs.image-en }}
