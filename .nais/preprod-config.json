@@ -5,10 +5,6 @@
       {
         "application": "innsending-api",
         "namespace": "team-soknad"
-      },
-      {
-        "application": "innsending-api-loadtests",
-        "namespace": "team-soknad"
       }
     ]
   },
