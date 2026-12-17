@@ -1,15 +1,22 @@
-name: Deploy to dev-gcp
+name: Deploy to dev
 
 on:
-  workflow_dispatch:
+  workflow_call:
+    inputs: 
+      image:
+        required: true
+        type: string
+      image-en:
+        required: true
+        type: string
 
 permissions:
-  contents: "write"
-  id-token: "write"
+  contents: read
+  id-token: write
 
 jobs:
   deploy:
-    name: "Deploy to PREPROD"
+    name: "Deploy to dev"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -18,11 +25,10 @@ jobs:
           CLUSTER: dev-gcp
           RESOURCE: .nais/nais-gcp.yml
           VARS: .nais/preprod-config.json
-          REF: ${{ github.sha }}
+          VAR: image=${{ inputs.image }}
 
   deploy-en:
-    name: "Deploy to PREPROD-EN"
-    needs: deploy
+    name: "Deploy english to dev"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -31,3 +37,4 @@ jobs:
           CLUSTER: dev-gcp
           RESOURCE: .nais/nais-gcp.yml
           VARS: .nais/preprod-config-en.json
+          VAR: image=${{ inputs.image-en }}

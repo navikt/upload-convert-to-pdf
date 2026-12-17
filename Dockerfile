@@ -1,5 +1,4 @@
-ARG version
-FROM gotenberg/gotenberg:${version}
+FROM gotenberg/gotenberg:9.12.0
 
 USER root
 

@@ -1,21 +1,22 @@
-name: Deploy to prod-gcp
+name: Deploy to prod
 
 on:
   workflow_call:
-  push:
-    branches:
-      - 'main'
-    paths-ignore:
-      - '**.md'
-      - '**/**.md'
+    inputs: 
+      image:
+        required: true
+        type: string
+      image-en:
+        required: true
+        type: string
 
 permissions:
-  contents: "write"
-  id-token: "write"
+  contents: read
+  id-token: write
 
 jobs:
   deploy:
-    name: "Deploy to PROD"
+    name: "Deploy to prod"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -24,10 +25,10 @@ jobs:
           CLUSTER: prod-gcp
           RESOURCE: .nais/nais-gcp.yml
           VARS: .nais/prod-config.json
-
+          VAR: image=${{ inputs.image }}
+  
   deploy-en:
-    name: "Deploy to PROD-EN"
-    needs: deploy
+    name: "Deploy english to prod"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -36,4 +37,4 @@ jobs:
           CLUSTER: prod-gcp
           RESOURCE: .nais/nais-gcp.yml
           VARS: .nais/prod-config-en.json
-
+          VAR: image=${{ inputs.image-en }}
