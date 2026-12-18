@@ -2,9 +2,6 @@ name: Build docker images
 
 on:
   workflow_call:
-    secrets:
-      NAIS_WORKLOAD_IDENTITY_PROVIDER:
-        required: true
     outputs:
       image:
         description: "Norwegian docker image"
