@@ -2,9 +2,6 @@ name: Build docker images
 
 on:
   workflow_call:
-    secrets:
-      NAIS_WORKLOAD_IDENTITY_PROVIDER:
-        required: true
     outputs:
       image:
         description: "Norwegian docker image"
@@ -22,14 +19,12 @@ jobs:
     name: "Build"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: "Build and push Docker image"
-        uses: nais/docker-build-push@v0
+        uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7 # v1.0.2
         id: docker-build-push
         with:
           team: fyllut-sendinn
-          identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
-          project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
           pull: true
     outputs:
       image: ${{ steps.docker-build-push.outputs.image }}
@@ -39,15 +34,13 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: "Build and push Docker image"
-        uses: nais/docker-build-push@v0
+        uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7 # v1.0.2
         id: docker-build-push-en
         with:
           dockerfile: Dockerfile-en
           team: fyllut-sendinn
-          identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
-          project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
           pull: true
           image_suffix: en
     outputs:
