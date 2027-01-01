@@ -1,4 +1,4 @@
-FROM gotenberg/gotenberg:9.12.0
+FROM gotenberg/gotenberg:9.16.0
 
 USER root
 
